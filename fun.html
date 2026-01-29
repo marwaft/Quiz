@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>General Knowledge Quiz</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #f0f8ff, #e6e6fa);
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition: background 0.5s;
+        }
+
+        h1 {
+            color: #4b0082;
+        }
+
+        #question-text {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #4682b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #4b0082;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌟 General Knowledge Quiz 🌟</h1>
+
+    <p id="question-text">
+        Click the button to start!
+    </p>
+
+    <div id="choices"></div>
+
+    <button id="start-btn" onclick="startQuiz()">Start Quiz 💫</button>
+
+    <p id="result"></p>
+
+    <script>
+        const questions = [
+            {
+                question: "🪐 Which planet is known as the Red Planet?",
+                choices: ["Earth", "Mars", "Jupiter", "Venus"],
+                correct: 1
+            },
+            {
+                question: "🐋 What is the largest mammal on Earth?",
+                choices: ["Elephant", "Blue Whale", "Giraffe", "Hippopotamus"],
+                correct: 1
+            },
+            {
+                question: "✍️ Who wrote 'Romeo and Juliet'?",
+                choices: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Leo Tolstoy"],
+                correct: 1
+            },
+            {
+                question: "🗼 Which country is famous for the Eiffel Tower?",
+                choices: ["Italy", "France", "Germany", "Spain"],
+                correct: 1
+            },
+            {
+                question: "💧 What is the boiling point of water at sea level?",
+                choices: ["90°C", "100°C", "80°C", "120°C"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-btn').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if(currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                document.getElementById('question-text').innerText = q.question;
+
+                const choicesDiv = document.getElementById('choices');
+                choicesDiv.innerHTML = '';
+
+                q.choices.forEach((choice, index) => {
+                    const btn = document.createElement('button');
+                    btn.innerText = choice;
+                    btn.onclick = () => checkAnswer(index);
+                    choicesDiv.appendChild(btn);
+                });
+
+                document.getElementById('result').innerText = '';
+                // Change background color slightly for each question
+                const colors = ["#f0f8ff","#e6e6fa","#ffe4e1","#f5f5dc","#fafad2"];
+                document.body.style.background = colors[currentQuestion % colors.length];
+            } else {
+                document.getElementById('question-text').innerText = "🎉 Quiz Completed! 🎉";
+                document.getElementById('choices').innerHTML = '';
+                document.getElementById('result').innerText = `Your score is ${score} out of ${questions.length}. Thanks for playing! 💖`;
+            }
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            if(selectedIndex === q.correct) {
+                score++;
+                document.getElementById('result').innerText = "✅ Correct!";
+            } else {
+                document.getElementById('result').innerText = `❌ Wrong! The correct answer is: ${q.choices[q.correct]}`;
+            }
+
+            currentQuestion++;
+            setTimeout(showQuestion, 1500);
+        }
+    </script>
+
+</body>
+</html>
